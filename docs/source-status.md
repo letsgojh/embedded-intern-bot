@@ -9,3 +9,5 @@
 | recruiter:hlgroup | recruiter | ✅ | 7 | 2 | 2026-12-12 01:52 | HL만도·HL Klemove 접두어만 |
 | recruiter:kefico | recruiter | ✅ | 2 | 1 | 2026-12-12 01:52 | |
 | recruiter:satreci | recruiter | ⛔ 비활성 | - | - | 2026-12-12 01:52 | robots.txt Disallow: /, 사이트 미게시 |
+| greetinghr:suprema | greetinghr | ✅ | 21 | 0 | 2026-12-12 01:53 | 현재 공고 전부 경력직 |
+| greetinghr:autoever | greetinghr | ✅ | 56 | 0 | 2026-12-12 01:53 | 현재 공고 전부 경력직 |
