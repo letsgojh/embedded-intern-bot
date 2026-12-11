@@ -6,6 +6,7 @@
   link      행 안의 링크 <a> selector (기본 "a"). 링크 텍스트가 제목이 된다.
   title     (선택) 제목 selector. 없으면 링크 텍스트
   date      (선택) 게시일 selector
+  deadline  (선택) 마감일 selector (예: "D-5", "~12/20"). 없으면 제목의 마감 표시를 해석
   category  (선택) 분류 selector (예: 취업/인턴)
   label     게시판 이름 (알림 본문용)
 """
@@ -56,7 +57,11 @@ class BoardSource(Source):
                 node = it.css_first(self.opt("date"))
                 posted, _ = parse_deadline(node.text(strip=True) if node else None, now)
             cat_node = it.css_first(self.opt("category")) if self.opt("category") else None
-            deadline, rolling = title_deadline(title, now)
+            if self.opt("deadline"):
+                dnode = it.css_first(self.opt("deadline"))
+                deadline, rolling = parse_deadline(dnode.text(strip=True) if dnode else None, now)
+            else:
+                deadline, rolling = title_deadline(title, now)
             out.append(Posting(
                 source=self.name, company=self.cfg.company, title=title,
                 url=urljoin(url, link.attributes["href"]), deadline=deadline, rolling=rolling, posted_at=posted,

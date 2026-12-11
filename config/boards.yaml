@@ -19,3 +19,14 @@ boards:
     item: li:has(a[href^="/ko/community/notice/"])
     link: a[href^="/ko/community/notice/"]
     date: div
+
+  # --- E. 공모전/대외활동 사이트 (robots.txt·약관상 비상업 이용 허용) ---
+  # 위비티: robots.txt 전체 허용, 약관은 상업적 이용만 금지 → 제목+링크만 전송
+  - name: wevity
+    kind: board
+    label: 위비티 대외활동
+    list_url: https://www.wevity.com/?c=active&s=1&gub=&cidx=&gbn=list
+    item: ul.ext-list > li
+    link: div.hide-tit a
+    deadline: div.hide-dday
+    category: div.hide-cat

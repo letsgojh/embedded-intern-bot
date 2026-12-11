@@ -30,3 +30,4 @@
 | google_alerts | RSS | ⛔ 비활성 | - | - | 2026-12-12 02:05 | www.google.com robots.txt가 /alerts/ 차단 |
 | board:snu-ece-jobs | board | ✅ | 10 | 1 | 2026-12-12 02:07 | 서울대 전기정보공학부 취업정보 게시판 |
 | board:snu-cse-notice | board | ✅ | 20 | 0 | 2026-12-12 02:07 | 서울대 컴퓨터공학부 공지. 채용정보(/ko/community/jobs)는 JS 렌더링이라 목록 없음 → 공지 사용 |
+| wevity | board | ✅ | 12 | 0 | 2026-12-12 02:08 | 대외활동 전체 목록 1페이지. 현재 임베디드 관련 없음 |

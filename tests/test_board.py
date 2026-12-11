@@ -64,3 +64,21 @@ async def test_no_items_raises(mock):
     async with Http(min_interval=0) as http:
         with pytest.raises(SourceError):
             await BoardSource(SourceConfig(**CSE), Settings()).fetch(http)
+
+
+WEVITY = dict(name="wevity", kind="board", list_url="https://www.wevity.com/?c=active&s=1&gub=&cidx=&gbn=list",
+              item="ul.ext-list > li", link="div.hide-tit a", deadline="div.hide-dday", category="div.hide-cat",
+              label="위비티 대외활동")
+
+
+async def test_wevity_with_deadline_selector(mock):
+    mock.get("https://www.wevity.com/robots.txt").respond(200, text="User-agent: *\nAllow:/\n")
+    mock.get(url__startswith="https://www.wevity.com/?c=active").respond(200, html=(Path("tests/fixtures/wevity/active.html")).read_text())
+    async with Http(min_interval=0) as http:
+        out = await BoardSource(SourceConfig(**WEVITY), Settings()).fetch(http)
+    p = out[0]
+    assert p.title == "2027 부산 서구 SNS 서포터즈 모집"
+    assert p.url == "https://www.wevity.com/?c=active&s=1&gbn=view&gp=1&ix=112852"
+    assert len(out) == 12
+    assert p.category == "대외활동/서포터즈"
+    assert p.deadline is not None and p.deadline.tzinfo is not None
