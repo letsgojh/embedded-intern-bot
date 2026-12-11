@@ -1,0 +1,37 @@
+# 회사 채용 페이지(ATS). 항목 공통 필드:
+#   name: 출처 이름(고유)   kind: 어댑터 종류   company: 표시할 회사명
+#   enabled: false 로 끄기   disabled_reason: 끈 이유
+#   topic_filter: false 면 임베디드 주제 키워드 없이도 유형 키워드(인턴/신입 등)만 맞으면 통과
+# 회사 목록은 임베디드 관련 회사라서 기본으로 topic_filter: false 를 쓴다.
+companies:
+  # --- recruiter.co.kr (마이다스 jobflex) ---
+  - name: recruiter:ligdna
+    kind: recruiter
+    company: LIG D&A
+    subdomain: ligdna.recruiter.co.kr
+    topic_filter: false
+  - name: recruiter:mobis
+    kind: recruiter
+    company: 현대모비스
+    subdomain: mobis.recruiter.co.kr
+    topic_filter: false
+  - name: recruiter:hlgroup
+    kind: recruiter
+    company: HL그룹
+    subdomain: hlcompany.recruiter.co.kr   # HL그룹 통합 채용. 제목 접두어로 회사 구분
+    title_prefixes:
+      "[HL만도]": HL만도
+      "[HL Klemove]": HL클레무브
+      "[HL클레무브]": HL클레무브
+    topic_filter: false
+  - name: recruiter:kefico
+    kind: recruiter
+    company: 현대케피코
+    subdomain: hyundai-kefico.recruiter.co.kr
+    topic_filter: false
+  - name: recruiter:satreci
+    kind: recruiter
+    company: 쎄트렉아이
+    subdomain: satreci.recruiter.co.kr
+    enabled: false
+    disabled_reason: "satreci.recruiter.co.kr robots.txt가 Disallow: / 이고 채용 사이트가 미게시 상태(NotFoundPostedDesignException)"

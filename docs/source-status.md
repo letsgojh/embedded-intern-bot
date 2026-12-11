@@ -1,0 +1,11 @@
+# 출처별 작동 여부 (실제 요청 확인)
+
+확인 시각은 KST. "수집"은 1회 실행 시 어댑터가 가져온 공고 수, "통과"는 키워드 필터·마감 필터를 통과한 수.
+
+| 출처 | 종류 | 상태 | 수집 | 통과 | 확인 시각 | 비고 |
+|---|---|---|---|---|---|---|
+| recruiter:ligdna | recruiter | ✅ | 1 | 1 | 2026-12-12 01:52 | |
+| recruiter:mobis | recruiter | ✅ | 11 | 2 | 2026-12-12 01:52 | |
+| recruiter:hlgroup | recruiter | ✅ | 7 | 2 | 2026-12-12 01:52 | HL만도·HL Klemove 접두어만 |
+| recruiter:kefico | recruiter | ✅ | 2 | 1 | 2026-12-12 01:52 | |
+| recruiter:satreci | recruiter | ⛔ 비활성 | - | - | 2026-12-12 01:52 | robots.txt Disallow: /, 사이트 미게시 |
