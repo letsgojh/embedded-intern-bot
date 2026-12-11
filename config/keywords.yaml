@@ -1,0 +1,81 @@
+# 모든 패턴은 정규식이며 대소문자를 무시합니다.
+# 영문/숫자로만 된 패턴(예: MCU, BSP)은 자동으로 영문 단어 경계가 적용됩니다
+# (SMCUP 같은 문자열 안의 MCU는 매칭되지 않음, 'MCU개발'은 매칭됨).
+
+# 주제 키워드(OR): 제목 + 본문 일부 + 직무분류에서 하나라도 맞으면 통과
+topic:
+  - 임베디드
+  - embedded
+  - 펌웨어
+  - firmware
+  - BSP
+  - MCU
+  - RTOS
+  - AUTOSAR
+  - 디바이스\s*드라이버
+  - device\s*driver
+  - 리눅스\s*커널
+  - linux\s*kernel
+  - 차량\s*(SW|S/W|소프트웨어)
+  - 제어\s*(SW|S/W|소프트웨어)
+  - SDV
+  - FPGA
+  - IoT
+  - 아두이노
+  - arduino
+  - 라즈베리\s*파이
+  - raspberry\s*pi
+  - 로봇
+  - robot(ics)?
+  - 반도체\s*(SW|S/W|소프트웨어)
+  # --- 추가 키워드 ---
+  - ECU
+  - 전장
+  - ADAS
+  - 자율\s*주행
+  - SoC
+  - Yocto
+  - Zephyr
+  - 반도체
+  - 하드웨어
+  - 회로\s*설계
+  - Verilog
+  - 제어기
+
+# 유형 키워드: 제목 + 직무분류에서 판단. 우선순위 intern > activity > newgrad > other
+types:
+  intern:
+    - 인턴
+    - 채용\s*연계형
+    - 체험형
+    - 전환형
+    - intern(ship)?s?
+  activity:
+    - 앰배서더
+    - 엠버서더
+    - ambassador
+    - 서포터즈
+    - 기자단
+    - 교육생
+    - 아카데미
+    - 부트캠프
+  newgrad:
+    - 신입
+    - new\s*grad(uate)?
+    - entry[\s-]*level
+    - graduate
+
+# 제외 키워드: 제목에서 하나라도 맞으면 제외
+exclude:
+  - 경력\s*[3-9]\s*년\s*(이상|↑)
+  - 경력\s*1[0-9]\s*년
+  - 경력직
+  - Senior
+  - Staff
+  - Principal
+  - Sr\.
+  - Lead
+  - Manager
+  # 영업 단독(엔지니어/개발/기술 직무가 함께 없으면 제외)
+  - ^(?!.*(엔지니어|개발|SW|S/W|소프트웨어|기술|engineer)).*영업
+  # --- 추가 제외 ---
