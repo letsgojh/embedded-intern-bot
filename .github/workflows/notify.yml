@@ -1,0 +1,94 @@
+name: notify
+
+on:
+  schedule:
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+    inputs:
+      seed:
+        description: "SEED 모드: 알림 없이 seen만 채움 (첫 실행용)"
+        type: boolean
+        default: false
+      dry_run:
+        description: "dry-run: 디스코드 대신 로그 출력, 상태 저장 안 함"
+        type: boolean
+        default: false
+
+concurrency:
+  group: notify
+  cancel-in-progress: false
+
+permissions:
+  contents: write   # state 브랜치 커밋 (이 커밋이 저장소 활동으로 잡혀 60일 비활성 cron 정지를 막는다)
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      BOT_REPO_URL: https://github.com/${{ github.repository }}
+      SEED_MODE: ${{ inputs.seed && 'true' || 'false' }}
+      DRY_RUN: ${{ inputs.dry_run && 'true' || 'false' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Mask secrets
+        env:
+          W1: ${{ secrets.DISCORD_WEBHOOK_INTERN }}
+          W2: ${{ secrets.DISCORD_WEBHOOK_ACTIVITY }}
+          W3: ${{ secrets.DISCORD_WEBHOOK_DEADLINE }}
+          W4: ${{ secrets.DISCORD_WEBHOOK_LOG }}
+        run: |
+          for v in "$W1" "$W2" "$W3" "$W4"; do
+            if [ -n "$v" ]; then
+              echo "::add-mask::$v"
+              echo "::add-mask::${v##*/}"   # 웹후크 토큰 부분만 찍히는 경우까지 가림
+            fi
+          done
+
+      - name: Check out state branch
+        run: |
+          if git ls-remote --exit-code --heads origin state >/dev/null; then
+            git fetch --depth=1 origin state
+            git worktree add --detach state FETCH_HEAD
+          else
+            echo "state 브랜치 없음 → 새로 만듭니다 (첫 실행은 자동 SEED)"
+            git worktree add --detach state
+            git -C state checkout -q --orphan state-new
+            git -C state rm -rfq .
+          fi
+          mkdir -p state/data
+
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+          cache-dependency-glob: uv.lock
+
+      - name: Install
+        run: uv sync --frozen --no-dev
+
+      - name: Run bot
+        env:
+          DISCORD_WEBHOOK_INTERN: ${{ secrets.DISCORD_WEBHOOK_INTERN }}
+          DISCORD_WEBHOOK_ACTIVITY: ${{ secrets.DISCORD_WEBHOOK_ACTIVITY }}
+          DISCORD_WEBHOOK_DEADLINE: ${{ secrets.DISCORD_WEBHOOK_DEADLINE }}
+          DISCORD_WEBHOOK_LOG: ${{ secrets.DISCORD_WEBHOOK_LOG }}
+          SARAMIN_API_KEY: ${{ secrets.SARAMIN_API_KEY }}
+          WORK24_API_KEY: ${{ secrets.WORK24_API_KEY }}
+          WANTED_CLIENT_ID: ${{ secrets.WANTED_CLIENT_ID }}
+          WANTED_CLIENT_SECRET: ${{ secrets.WANTED_CLIENT_SECRET }}
+        run: uv run --no-dev python -m bot run --state-dir state/data
+
+      - name: Commit state
+        if: env.DRY_RUN != 'true'
+        run: |
+          cd state
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A data
+          if git diff --cached --quiet; then
+            echo "상태 변경 없음"
+          else
+            git commit -qm "state: $(date -u +%Y-%m-%dT%H:%MZ)"
+            git push -q origin HEAD:refs/heads/state
+          fi
