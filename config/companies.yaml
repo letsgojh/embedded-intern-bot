@@ -72,3 +72,11 @@ companies:
     site: careers
     facets:
       Location_Country: ["7a5a2aadf9d34086a2bfbfd408bc28da"]   # Korea
+  # Oracle Recruiting Cloud
+  - name: oracle:ti
+    kind: oracle_hcm
+    company: TI
+    host: https://edbz.fa.us2.oraclecloud.com
+    site_number: CX
+    location_id: "300000000361535"   # Korea
+    job_url: https://careers.ti.com/en/sites/CX/job/{id}

@@ -14,3 +14,4 @@
 | eightfold:infineon | eightfold | ✅ | 6 | 1 | 2026-12-12 01:54 | Internship - Embedded Systems Engineering |
 | eightfold:qualcomm | eightfold | ✅ | 19 | 2 | 2026-12-12 01:54 | 2페이지(10개씩) |
 | workday:nxp | workday | ✅ | 6 | 0 | 2026-12-12 01:54 | 현재 한국 공고 전부 경력직 |
+| oracle:ti | oracle_hcm | ✅ | 7 | 0 | 2026-12-12 01:55 | 현재 한국 공고에 인턴/신입 없음 |
