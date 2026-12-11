@@ -1,0 +1,15 @@
+# 전역 설정
+send_other: false            # 유형 키워드가 없는 공고(other)도 보낼지
+min_interval_seconds: 1.0    # 같은 사이트 요청 간격(초)
+failure_warn_threshold: 3    # 연속 실패 N회째에 #봇-로그 경고
+source_timeout_seconds: 240
+
+# API/검색형 출처가 쓰는 검색어
+search_keywords:
+  - 임베디드 인턴
+  - 펌웨어 인턴
+  - 임베디드 신입
+  - 임베디드 서포터즈
+
+# 회사 ATS는 companies.yaml, 대학 게시판은 boards.yaml
+sources: []
