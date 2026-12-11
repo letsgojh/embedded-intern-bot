@@ -13,3 +13,4 @@
 | greetinghr:autoever | greetinghr | ✅ | 56 | 0 | 2026-12-12 01:53 | 현재 공고 전부 경력직 |
 | eightfold:infineon | eightfold | ✅ | 6 | 1 | 2026-12-12 01:54 | Internship - Embedded Systems Engineering |
 | eightfold:qualcomm | eightfold | ✅ | 19 | 2 | 2026-12-12 01:54 | 2페이지(10개씩) |
+| workday:nxp | workday | ✅ | 6 | 0 | 2026-12-12 01:54 | 현재 한국 공고 전부 경력직 |

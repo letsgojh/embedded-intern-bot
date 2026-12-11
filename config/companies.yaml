@@ -63,3 +63,12 @@ companies:
     base_url: https://careers.qualcomm.com
     domain: qualcomm.com
     location: Korea
+  # Workday (/wday/cxs/{tenant}/{site}/jobs)
+  - name: workday:nxp
+    kind: workday
+    company: NXP
+    host: https://nxp.myworkdayjobs.com   # wd3 호스트는 Cloudflare 검사 페이지를 띄움
+    tenant: nxp
+    site: careers
+    facets:
+      Location_Country: ["7a5a2aadf9d34086a2bfbfd408bc28da"]   # Korea
