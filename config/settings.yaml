@@ -25,3 +25,18 @@ sources:
   - name: wanted
     kind: wanted
     requires_env: [WANTED_CLIENT_ID, WANTED_CLIENT_SECRET]
+
+  # --- B. RSS (기본 비활성) ---
+  # Google News 검색 RSS: news.google.com/robots.txt가 /rss/search 를 차단하고, 피드 자체에
+  # "개인용 피드 리더의 개인적·비상업적 용도만 허용" 조건이 있어 기본 off.
+  - name: google_news
+    kind: google_news
+    when: 7d
+    enabled: false
+    disabled_reason: "news.google.com robots.txt가 /rss/search 차단 + 피드 이용 조건(개인 피드리더 한정)"
+  # Google 알리미 RSS: google.com/robots.txt가 /alerts/ 차단 → 기본 off. 피드 URL은 feeds 목록에 추가.
+  - name: google_alerts
+    kind: rss
+    feeds: []
+    enabled: false
+    disabled_reason: "www.google.com robots.txt가 /alerts/ 경로 차단"

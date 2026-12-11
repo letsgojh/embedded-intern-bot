@@ -26,3 +26,5 @@
 | saramin | API | 🔑 키 필요 | - | - | 2026-12-12 02:04 | 엔드포인트 확인(더미 키 → code=2 "사용 불가능한 access-key"). 키 등록 시 자동 활성 |
 | work24 | API | 🔑 키 필요 | - | - | 2026-12-12 02:04 | 엔드포인트 확인(더미 키 → "서비스가 존재하지 않습니다"). 기업회원 전용일 수 있음 |
 | wanted | API | 🔑 키 필요 | - | - | 2026-12-12 02:04 | /v1/jobs → 401(인증 필요) 확인. 응답 형식은 키 발급 후 첫 실행에서 검증 필요 |
+| google_news | RSS | ⛔ 비활성 | - | - | 2026-12-12 02:05 | 켜서 실행 시 RobotsDisallowed (robots.txt가 /rss/search 차단). 피드 이용 조건도 개인 피드리더 한정 |
+| google_alerts | RSS | ⛔ 비활성 | - | - | 2026-12-12 02:05 | www.google.com robots.txt가 /alerts/ 차단 |
