@@ -80,3 +80,8 @@ companies:
     site_number: CX
     location_id: "300000000361535"   # Korea
     job_url: https://careers.ti.com/en/sites/CX/job/{id}
+  # AUMOVIO (jobs.aumovio.com JSON; api.smartrecruiters.com 은 robots 차단)
+  - name: aumovio
+    kind: aumovio
+    company: AUMOVIO Korea
+    country: Korea, Republic of
