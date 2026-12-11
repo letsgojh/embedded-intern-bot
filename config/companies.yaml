@@ -102,3 +102,31 @@ companies:
     company: 캐논코리아
     company_names: [캐논코리아]
     topic_filter: false
+
+  # --- 공용 ATS 예시 (초기 회사 중 사용처 없음). 외국계 회사를 추가할 때 복사해서 쓰세요 ---
+  # Greenhouse: board = job-boards.greenhouse.io/<board>
+  - name: greenhouse:example
+    kind: greenhouse
+    company: Example
+    board: anthropic
+    location_regex: "Korea|Seoul"
+    enabled: false
+    disabled_reason: "예시 항목 (동작 검증용 공개 보드)"
+  # Lever: site = jobs.lever.co/<site>
+  - name: lever:example
+    kind: lever
+    company: Example
+    site: palantir
+    location_regex: "Korea|Seoul"
+    enabled: false
+    disabled_reason: "예시 항목 (동작 검증용 공개 보드)"
+  # SmartRecruiters: api.smartrecruiters.com robots.txt가 일반 봇 전체 차단
+  - name: smartrecruiters:aumovio
+    kind: smartrecruiters
+    company: AUMOVIO Korea
+    company_id: AUMOVIO
+    country: kr
+    enabled: false
+    disabled_reason: "api.smartrecruiters.com robots.txt가 User-agent * 에 Disallow: / (LinkedInBot만 허용)"
+  # ninehire: 어댑터 없음. 공개 목록 API(/api/)는 각 ninehire.site robots.txt에서 차단,
+  # 확인한 예시 회사 페이지는 404·sitemap 비어 있음 → 검증 불가로 제외.

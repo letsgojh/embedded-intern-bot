@@ -19,3 +19,7 @@
 | hanwhain:systems | hanwhain | ✅ | 5 | 0 | 2026-12-12 01:57 | 현재 경력·인재풀만 |
 | lg:magna | lg_careers | ✅ | 5 | 2 | 2026-12-12 01:58 | 인턴 2건 |
 | lotte:canon | lotte | ✅ | 2 | 1 | 2026-12-12 02:00 | 롯데 채용 32건 중 캐논코리아만. 인턴전형 1건 |
+| greenhouse:example | greenhouse | ✅ (예시, 기본 off) | 708 | 0 | 2026-12-12 02:02 | 공개 보드로 동작 검증. 초기 회사 중 사용처 없음 |
+| lever:example | lever | ✅ (예시, 기본 off) | 309 | 0 | 2026-12-12 02:02 | 공개 보드로 동작 검증 |
+| smartrecruiters:aumovio | smartrecruiters | ⛔ 비활성 | - | - | 2026-12-12 02:02 | api.smartrecruiters.com robots.txt 전체 차단 |
+| ninehire | - | ⛔ 미구현 | - | - | 2026-12-12 02:02 | /api/ robots 차단, 활성 예시 페이지 없음(404) → 검증 불가 |
