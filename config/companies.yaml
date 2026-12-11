@@ -92,3 +92,8 @@ companies:
     company: 한화시스템
     sd_seq: [215, 328]   # 215=한화시스템/ICT, 328=한화시스템/방산
     topic_filter: false
+  - name: lg:magna
+    kind: lg_careers
+    company: LG마그나
+    company_codes: [MAGNA]
+    topic_filter: false

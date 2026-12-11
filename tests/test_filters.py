@@ -79,3 +79,15 @@ def test_case_insensitive_and_word_boundaries():
 def test_no_type_is_other():
     v = KW.evaluate(P("임베디드 소프트웨어 개발자"))
     assert v.passed and v.type == "other"
+
+
+def test_non_engineering_excluded_unless_rnd():
+    assert not KW.evaluate(P("[경영지원담당] 관리직 신입채용"), topic_filter=False).passed
+    assert KW.evaluate(P("LG마그나 채용비연계형 인턴사원 모집 (R&D/구매/안전보건/HR)"), topic_filter=False).passed
+    assert not KW.evaluate(P("LG마그나 구매 인턴 모집"), topic_filter=False).passed
+
+
+def test_talent_pool_excluded():
+    assert not KW.evaluate(P("2026 LIG D&A 상시채용 인재DB(R&D/사업/관리)"), topic_filter=False).passed
+    assert not KW.evaluate(P("[Talent Pool] 슈프리마그룹 인재풀 등록"), topic_filter=False).passed
+    assert not KW.evaluate(P("해외 및 국내 인재 상시 DB 등록용 (`26년)"), topic_filter=False).passed
