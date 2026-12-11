@@ -80,8 +80,8 @@ class Http:
                     parsed = Protego.parse("")  # RFC 9309: 4xx → 제한 없음
                 else:
                     parsed = Protego.parse(r.text)
-            except httpx.HTTPError as e:
-                log.warning("robots.txt fetch failed for %s: %s", origin, type(e).__name__)
+            except (httpx.HTTPError, SourceError) as e:
+                log.warning("robots.txt fetch failed for %s: %s", origin, e)
                 parsed = None
             self._robots[origin] = parsed
             return parsed

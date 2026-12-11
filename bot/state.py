@@ -34,7 +34,12 @@ class State:
 
     @property
     def is_empty(self) -> bool:
-        return not self.seen
+        """상태 파일이 아예 없는 첫 실행인지 (seen과 health 모두 비어 있음)."""
+        return not self.seen and not self.health
+
+    def source_initialized(self, source: str) -> bool:
+        """이 출처가 한 번이라도 성공한 적이 있는지. 처음 성공하는 출처는 알림 없이 seed 한다."""
+        return bool(self.health.get(source, {}).get("last_ok"))
 
     def save(self) -> None:
         self.dir.mkdir(parents=True, exist_ok=True)
@@ -45,11 +50,18 @@ class State:
 
     # --- 보낸 공고 ---
     def mark_sent(self, p: Posting, now: datetime) -> None:
-        self.seen[p.id] = {"sent_at": now.isoformat(), "company": p.company, "title": p.title, "source": p.source}
+        self.seen[p.id] = {"sent_at": now.isoformat(), "last_seen": now.isoformat(),
+                           "company": p.company, "title": p.title, "source": p.source}
+
+    def touch(self, pid: str, now: datetime) -> None:
+        """이번 실행에서도 목록에 있었던 공고. 정리 기준(last_seen)을 갱신한다."""
+        if pid in self.seen:
+            self.seen[pid]["last_seen"] = now.isoformat()
 
     # --- 마감 추적 ---
     def track(self, p: Posting) -> None:
         if p.deadline is None:
+            self.postings.pop(p.id, None)  # 상시로 바뀌었거나 마감일이 사라짐 → 리마인드 중단
             return
         data = p.model_dump(mode="json")
         prev = self.postings.get(p.id)
@@ -95,5 +107,6 @@ class State:
             if dl and datetime.fromisoformat(dl) < now - timedelta(days=1):
                 del self.postings[pid]
         for pid, entry in list(self.seen.items()):
-            if datetime.fromisoformat(entry["sent_at"]) < cutoff and pid not in self.postings:
+            last = entry.get("last_seen") or entry["sent_at"]
+            if datetime.fromisoformat(last) < cutoff and pid not in self.postings:
                 del self.seen[pid]

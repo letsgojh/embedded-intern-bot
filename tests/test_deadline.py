@@ -67,3 +67,10 @@ def test_dday_uses_kst_date():
     from datetime import timezone
     utc = datetime(2026, 12, 11, 15, 30, tzinfo=timezone.utc)  # = 12-12 00:30 KST
     assert d_day(end(2026, 12, 12), utc) == 0
+
+
+def test_december_date_read_in_january_is_past_not_next_year():
+    jan = datetime(2027, 1, 3, 10, 0, tzinfo=KST)
+    assert parse_deadline("~12/31", jan) == (end(2026, 12, 31), False)
+    assert parse_deadline("12.20(금) 마감", jan) == (end(2026, 12, 20), False)
+    assert parse_deadline("12/1~12/20", jan) == (end(2026, 12, 20), False)

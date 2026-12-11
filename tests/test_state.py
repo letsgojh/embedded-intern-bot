@@ -88,3 +88,22 @@ def test_health_consecutive_failures(tmp_path):
     s = State.load(tmp_path)
     assert [s.record_health("x", False, NOW) for _ in range(3)] == [1, 2, 3]
     assert s.record_health("x", True, NOW) == 0
+
+
+def test_still_listed_posting_without_deadline_not_pruned(tmp_path):
+    # I2: 마감일 없는 공고가 계속 목록에 있으면 seen에서 지우지 않는다
+    s = State.load(tmp_path)
+    p = P(url="https://ex.com/nodl")
+    s.mark_sent(p, NOW - timedelta(days=61))
+    s.touch(p.id, NOW - timedelta(days=1))
+    s.prune(NOW)
+    assert p.id in s.seen
+
+
+def test_deadline_removed_drops_tracking(tmp_path):
+    # M6: 마감일이 상시로 바뀌면 리마인드 추적 해제
+    s = State.load(tmp_path)
+    p = P(deadline=datetime(2026, 12, 14, 23, 59, 59, tzinfo=KST))
+    s.track(p)
+    s.track(P(deadline=None))
+    assert p.id not in s.postings

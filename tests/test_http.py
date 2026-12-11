@@ -113,3 +113,13 @@ async def test_skip_robots_for_webhooks(fast):
     async with Http(min_interval=0) as http:
         await http.post("https://discord.com/api/webhooks/1/abc", json={}, check_robots=False, retry=False)
     assert route.called
+
+
+@respx.mock
+async def test_robots_network_error_blocks_and_is_cached(fast):
+    robots = respx.get("https://a.com/robots.txt").mock(side_effect=httpx.ConnectError("down"))
+    async with Http(min_interval=0) as http:
+        for _ in range(2):
+            with pytest.raises(RobotsDisallowed):
+                await http.get("https://a.com/x")
+    assert robots.call_count == 1

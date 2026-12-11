@@ -19,6 +19,14 @@ _TOKEN = re.compile(
 _EN_MONTH = re.compile(r"\b(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\b", re.I)
 
 
+def _valid(y: int, m: int, d: int) -> bool:
+    try:
+        date(y, m, d)
+        return True
+    except ValueError:
+        return False
+
+
 def _end_of_day(d: date) -> datetime:
     return datetime.combine(d, time(23, 59, 59), tzinfo=KST)
 
@@ -47,9 +55,10 @@ def _from_tokens(text: str, today: date) -> datetime | None:
             if prev is not None:
                 if d < prev:
                     d = d.replace(year=d.year + 1)
-            elif d < today - timedelta(days=183):
-                # 연도 없는 날짜가 반년 이상 과거면 다음 해로 본다 (예: 12월에 "~1/5")
-                d = d.replace(year=d.year + 1)
+            else:
+                # 연도 없는 날짜는 오늘에서 가장 가까운 해로 본다 (12월의 "~1/5" → 다음 해, 1월의 "~12/31" → 작년)
+                d = min((d.replace(year=y) for y in (d.year - 1, d.year, d.year + 1) if _valid(y, mo, dd)),
+                        key=lambda x: abs((x - today).days))
         prev = d
         h = m.group("h")
         if h is not None and int(h) <= 24:

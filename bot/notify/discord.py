@@ -5,7 +5,7 @@ import asyncio
 from datetime import datetime
 
 from bot.deadline import d_day
-from bot.http import Http
+from bot.http import Http, SourceError
 from bot.models import KST, Posting
 from bot.notify import TYPE_LABEL
 
@@ -27,7 +27,17 @@ async def _sleep(seconds: float) -> None:  # 테스트에서 교체
 
 
 class NotifyError(Exception):
-    pass
+    def __init__(self, message: str, status: int | None = None):
+        super().__init__(message)
+        self.status = status
+
+
+class PartialSendError(NotifyError):
+    """묶음 전송 중 실패. sent = 그 전까지 처리(전송 또는 영구 거부)된 개수."""
+
+    def __init__(self, sent: int, message: str):
+        super().__init__(message)
+        self.sent = sent
 
 
 def _cut(text: str, n: int) -> str:
@@ -44,9 +54,8 @@ def deadline_text(p: Posting, now: datetime) -> str:
 
 
 def build_embed(p: Posting, now: datetime, prefix: str = "", color: int | None = None) -> dict:
-    return {
+    embed = {
         "title": _cut(f"{prefix}{p.title}", 256),
-        "url": p.url,
         "color": COLORS[p.type] if color is None else color,
         "fields": [
             {"name": "회사", "value": _cut(p.company or "-", 1024), "inline": True},
@@ -56,6 +65,9 @@ def build_embed(p: Posting, now: datetime, prefix: str = "", color: int | None =
         ],
         "footer": {"text": f"수집 {now.astimezone(KST):%Y-%m-%d %H:%M} KST"},
     }
+    if p.url.startswith(("http://", "https://")):  # 디스코드는 http(s)가 아닌 url을 400으로 거부
+        embed["url"] = p.url
+    return embed
 
 
 class DiscordNotifier:
@@ -82,21 +94,44 @@ class DiscordNotifier:
                 await _sleep(min(delay, 60.0) + 0.05)
                 continue
             if r.status_code >= 400:
-                raise NotifyError(f"discord {channel} webhook → HTTP {r.status_code}")
+                raise NotifyError(f"discord {channel} webhook → HTTP {r.status_code}", r.status_code)
             return True
         raise NotifyError(f"discord {channel} webhook: rate limited {MAX_ATTEMPTS} times")
 
     async def _send_embeds(self, channel: str, embeds: list[dict], content: str | None = None) -> int:
-        sent = 0
+        """처리한(전송했거나 디스코드가 영구 거부한) embed 개수를 반환. 중간 실패 시 PartialSendError."""
+        handled = 0
         for i in range(0, len(embeds), MAX_EMBEDS):
             chunk = embeds[i : i + MAX_EMBEDS]
-            payload: dict = {"embeds": chunk, "allowed_mentions": {"parse": []}}
-            if content and i == 0:
-                payload["content"] = _cut(content, 2000)
-            if not await self._post(channel, payload):
-                return sent
-            sent += len(chunk)
-        return sent
+            try:
+                if not await self._post(channel, self._payload(chunk, content if i == 0 else None)):
+                    return handled  # 웹후크 미설정
+                handled += len(chunk)
+                continue
+            except NotifyError as e:
+                if e.status != 400:
+                    raise PartialSendError(handled, str(e)) from None
+            except SourceError as e:
+                raise PartialSendError(handled, str(e)) from None
+            # 400: 문제 있는 embed만 건너뛰도록 한 건씩 다시 보낸다
+            for emb in chunk:
+                try:
+                    await self._post(channel, self._payload([emb], None))
+                except NotifyError as e:
+                    if e.status != 400:
+                        raise PartialSendError(handled, str(e)) from None
+                    self.warnings.append(f"{channel}: 디스코드가 거부한 항목 건너뜀: {emb.get('title', '')[:80]}")
+                except SourceError as e:
+                    raise PartialSendError(handled, str(e)) from None
+                handled += 1
+        return handled
+
+    @staticmethod
+    def _payload(embeds: list[dict], content: str | None) -> dict:
+        payload: dict = {"embeds": embeds, "allowed_mentions": {"parse": []}}
+        if content:
+            payload["content"] = _cut(content, 2000)
+        return payload
 
     async def send_postings(self, channel: str, postings: list[Posting], now: datetime) -> int:
         return await self._send_embeds(channel, [build_embed(p, now) for p in postings])
@@ -107,6 +142,8 @@ class DiscordNotifier:
 
     async def send_log(self, text: str, embeds: list[dict] | None = None) -> None:
         if embeds:
-            await self._send_embeds("log", embeds, content=text)
+            # 메시지당 embed 총 6000자 제한이 있어 요약 embed는 한 메시지에 하나씩
+            for i, e in enumerate(embeds):
+                await self._send_embeds("log", [e], content=text if i == 0 else None)
         else:
             await self._post("log", {"content": _cut(text, 2000), "allowed_mentions": {"parse": []}})
