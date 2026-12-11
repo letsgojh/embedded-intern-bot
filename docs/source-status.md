@@ -11,3 +11,5 @@
 | recruiter:satreci | recruiter | ⛔ 비활성 | - | - | 2026-12-12 01:52 | robots.txt Disallow: /, 사이트 미게시 |
 | greetinghr:suprema | greetinghr | ✅ | 21 | 0 | 2026-12-12 01:53 | 현재 공고 전부 경력직 |
 | greetinghr:autoever | greetinghr | ✅ | 56 | 0 | 2026-12-12 01:53 | 현재 공고 전부 경력직 |
+| eightfold:infineon | eightfold | ✅ | 6 | 1 | 2026-12-12 01:54 | Internship - Embedded Systems Engineering |
+| eightfold:qualcomm | eightfold | ✅ | 19 | 2 | 2026-12-12 01:54 | 2페이지(10개씩) |

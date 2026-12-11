@@ -62,7 +62,7 @@ types:
     - 부트캠프
   newgrad:
     - 신입
-    - new\s*grad(uate)?
+    - new\s*grad(e|uate)?
     - entry[\s-]*level
     - graduate
 

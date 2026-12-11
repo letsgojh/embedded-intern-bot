@@ -48,3 +48,18 @@ companies:
     base_url: https://career.hyundai-autoever.com
     list_path: /ko/home
     topic_filter: false
+
+  # --- 외국계: 영문 제목이 구체적이라 주제 키워드 필터를 유지(topic_filter 기본 true) ---
+  # Eightfold (/api/pcsx/search)
+  - name: eightfold:infineon
+    kind: eightfold
+    company: 인피니언코리아
+    base_url: https://jobs.infineon.com
+    domain: infineon.com
+    location: Korea
+  - name: eightfold:qualcomm
+    kind: eightfold
+    company: 퀄컴코리아
+    base_url: https://careers.qualcomm.com
+    domain: qualcomm.com
+    location: Korea
