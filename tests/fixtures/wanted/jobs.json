@@ -1,0 +1,7 @@
+{"data": [
+ {"id": 300001, "name": "펌웨어 엔지니어 (신입)", "status": "active", "due_time": "2026-12-31",
+  "company": {"id": 1, "name": "웨어러블랩"}, "address": {"full_location": "서울 성동구", "location": "서울"},
+  "category_tags": {"parent_tag": {"id": 518, "text": "개발"}, "child_tags": [{"id": 900, "text": "임베디드 개발자"}]}},
+ {"id": 300002, "name": "IoT 플랫폼 인턴", "status": "active", "due_time": null,
+  "company": {"name": "사물인터넷"}, "address": {"location": "경기"}}
+], "links": {"prev": null, "next": null}}

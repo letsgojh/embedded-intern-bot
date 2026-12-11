@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<dhsOpenEmpInfoList>
+  <total>2</total><startPage>1</startPage><display>100</display>
+  <dhsOpenEmpInfo>
+    <empSeqno>123456</empSeqno>
+    <empWantedTitle>2027 상반기 임베디드 SW 채용연계형 인턴</empWantedTitle>
+    <empBusiNm>한국전자(주)</empBusiNm>
+    <coClcdNm>대기업</coClcdNm>
+    <empWantedStdt>20261201</empWantedStdt>
+    <empWantedEndt>20261224</empWantedEndt>
+    <empWantedTypeNm>정규직전환</empWantedTypeNm>
+    <empWantedHomepgDetail>https://www.work24.go.kr/wk/a/b/1500/retriveDtlEmpSrchList.do?empSeqno=123456</empWantedHomepgDetail>
+  </dhsOpenEmpInfo>
+  <dhsOpenEmpInfo>
+    <empSeqno>123457</empSeqno>
+    <empWantedTitle>마케팅 인턴</empWantedTitle>
+    <empBusiNm>테스트(주)</empBusiNm>
+    <empWantedStdt>20261201</empWantedStdt>
+    <empWantedEndt></empWantedEndt>
+  </dhsOpenEmpInfo>
+</dhsOpenEmpInfoList>

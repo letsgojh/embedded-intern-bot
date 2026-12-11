@@ -1,0 +1,18 @@
+{"jobs": {"count": 2, "start": 0, "total": "2", "job": [
+ {"url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=49000001&utm_source=job-search-api", "active": 1,
+  "company": {"detail": {"href": "https://www.saramin.co.kr/zf_user/company-info/view?csn=1", "name": "(주)임베디드테크"}},
+  "position": {"title": "임베디드 펌웨어 개발 체험형 인턴", "industry": {"code": "301", "name": "솔루션·SI·ERP·CRM"},
+   "location": {"code": "101000", "name": "서울 &gt; 강남구"}, "job-type": {"code": "4", "name": "인턴직"},
+   "job-mid-code": {"code": "2", "name": "IT개발·데이터"}, "job-code": {"code": "84", "name": "펌웨어,임베디드"},
+   "experience-level": {"code": 1, "min": 0, "max": 0, "name": "신입"},
+   "required-education-level": {"code": "8", "name": "대학교졸업(4년)이상"}},
+  "keyword": "펌웨어,임베디드,C언어", "salary": {"code": "0", "name": "회사내규에 따름"}, "id": "49000001",
+  "posting-timestamp": "1796000000", "modification-timestamp": "1796000000", "opening-timestamp": "1796000000",
+  "expiration-timestamp": "1798729199", "close-type": {"code": "1", "name": "접수마감일"}},
+ {"url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=49000002", "active": 1,
+  "company": {"detail": {"name": "(주)로봇랩"}},
+  "position": {"title": "로봇 제어 SW 인턴 (정규직 전환)", "location": {"name": "경기 &gt; 성남시"},
+   "job-type": {"code": "11", "name": "인턴직(정규직 전환가능)"}, "job-code": {"code": "84", "name": "로봇"}},
+  "id": "49000002", "posting-timestamp": "1796000000", "expiration-timestamp": "",
+  "close-type": {"code": "3", "name": "채용시"}}
+]}}
