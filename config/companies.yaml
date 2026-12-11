@@ -97,3 +97,8 @@ companies:
     company: LG마그나
     company_codes: [MAGNA]
     topic_filter: false
+  - name: lotte:canon
+    kind: lotte
+    company: 캐논코리아
+    company_names: [캐논코리아]
+    topic_filter: false
