@@ -85,3 +85,10 @@ companies:
     kind: aumovio
     company: AUMOVIO Korea
     country: Korea, Republic of
+
+  # --- 그룹 채용 포털 ---
+  - name: hanwhain:systems
+    kind: hanwhain
+    company: 한화시스템
+    sd_seq: [215, 328]   # 215=한화시스템/ICT, 328=한화시스템/방산
+    topic_filter: false
