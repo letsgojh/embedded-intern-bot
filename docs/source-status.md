@@ -28,3 +28,5 @@
 | wanted | API | 🔑 키 필요 | - | - | 2026-12-12 02:04 | /v1/jobs → 401(인증 필요) 확인. 응답 형식은 키 발급 후 첫 실행에서 검증 필요 |
 | google_news | RSS | ⛔ 비활성 | - | - | 2026-12-12 02:05 | 켜서 실행 시 RobotsDisallowed (robots.txt가 /rss/search 차단). 피드 이용 조건도 개인 피드리더 한정 |
 | google_alerts | RSS | ⛔ 비활성 | - | - | 2026-12-12 02:05 | www.google.com robots.txt가 /alerts/ 차단 |
+| board:snu-ece-jobs | board | ✅ | 10 | 1 | 2026-12-12 02:07 | 서울대 전기정보공학부 취업정보 게시판 |
+| board:snu-cse-notice | board | ✅ | 20 | 0 | 2026-12-12 02:07 | 서울대 컴퓨터공학부 공지. 채용정보(/ko/community/jobs)는 JS 렌더링이라 목록 없음 → 공지 사용 |

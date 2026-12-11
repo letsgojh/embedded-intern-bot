@@ -1,0 +1,21 @@
+# 대학 취업/학과 공지 게시판. 범용 board 어댑터(목록 URL + CSS selector).
+# 새 게시판 추가 방법은 README "대학 게시판 추가" 참고.
+#   item: 게시글 한 줄 selector / link: 그 안의 <a> / date: 게시일 / category: 분류(선택)
+# 학과 공지는 주제가 다양하므로 topic_filter(임베디드 키워드)를 유지한다.
+boards:
+  - name: board:snu-ece-jobs
+    kind: board
+    label: 서울대 전기정보공학부 취업정보
+    list_url: https://ece.snu.ac.kr/community/job-openings
+    item: table tbody tr
+    link: td.title a
+    date: td.hidden-xs-down
+    category: td.hidden-sm-down:not(.FS12)
+
+  - name: board:snu-cse-notice
+    kind: board
+    label: 서울대 컴퓨터공학부 공지
+    list_url: https://cse.snu.ac.kr/ko/community/notice
+    item: li:has(a[href^="/ko/community/notice/"])
+    link: a[href^="/ko/community/notice/"]
+    date: div
