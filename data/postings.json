@@ -78,23 +78,6 @@
   "type": "newgrad",
   "url": "https://hyundai-kefico.recruiter.co.kr/career/jobs/135900"
  },
- "e5e71b3d5ff807fe": {
-  "category": "인턴 수시 경영지원  외",
-  "company": "LG마그나",
-  "deadline": "2026-12-13T17:00:00+09:00",
-  "id": "e5e71b3d5ff807fe",
-  "location": "인천광역시",
-  "posted_at": null,
-  "raw_snippet": "",
-  "reminded": [
-   "D-1"
-  ],
-  "rolling": false,
-  "source": "lg:magna",
-  "title": "LG마그나 채용비연계형 인턴사원 모집 (R&D/구매/안전보건/HR)",
-  "type": "intern",
-  "url": "https://careers.lg.com/apply/detail?id=1002461"
- },
  "ea1f418f98f18e54": {
   "category": "HL 클레무브 HL 클레무브",
   "company": "HL클레무브",
@@ -109,22 +92,5 @@
   "title": "[HL Klemove] 2026년 12월 신입/경력 채용 (R&D, 품질, 부품개발, 해외영업, IT)",
   "type": "newgrad",
   "url": "https://hlcompany.recruiter.co.kr/career/jobs/136278"
- },
- "f966e95cb7b5cd67": {
-  "category": "신입 HL 만도 HL 만도",
-  "company": "HL만도",
-  "deadline": "2026-12-13T23:59:59+09:00",
-  "id": "f966e95cb7b5cd67",
-  "location": null,
-  "posted_at": "2026-12-04T12:00:00+09:00",
-  "raw_snippet": "",
-  "reminded": [
-   "D-1"
-  ],
-  "rolling": false,
-  "source": "recruiter:hlgroup",
-  "title": "[HL만도] 2026년 하반기 월간 신입 채용(12월 모집)",
-  "type": "newgrad",
-  "url": "https://hlcompany.recruiter.co.kr/career/jobs/136585"
  }
 }
