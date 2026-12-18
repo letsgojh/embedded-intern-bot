@@ -1,7 +1,7 @@
 {
  "0af0140357e97f53": {
   "company": "LG마그나",
-  "last_seen": "2026-12-18T07:37:00.029680+09:00",
+  "last_seen": "2026-12-18T10:51:46.411226+09:00",
   "sent_at": "2026-12-12T17:54:08.273913+09:00",
   "source": "lg:magna",
   "title": "LG마그나 채용비연계형 인턴사원 모집 (R&D_모터 전자기설계)"
@@ -15,7 +15,7 @@
  },
  "5377cbe3b6c46826": {
   "company": null,
-  "last_seen": "2026-12-18T07:37:00.029680+09:00",
+  "last_seen": "2026-12-18T10:51:46.411226+09:00",
   "sent_at": "2026-12-12T17:54:08.273913+09:00",
   "source": "board:snu-ece-jobs",
   "title": "「면접왕이형과 함께하는 반도체·AI 취업 완성 부트캠프」"
@@ -36,14 +36,14 @@
  },
  "da85d9568d7446ed": {
   "company": "현대케피코",
-  "last_seen": "2026-12-18T07:37:00.029680+09:00",
+  "last_seen": "2026-12-18T10:51:46.411226+09:00",
   "sent_at": "2026-12-12T17:54:08.273913+09:00",
   "source": "recruiter:kefico",
   "title": "[현대케피코] 2027년 상반기 신입 채용"
  },
  "dc220632ac47c2ba": {
   "company": "퀄컴코리아",
-  "last_seen": "2026-12-18T07:37:00.029680+09:00",
+  "last_seen": "2026-12-18T10:51:46.411226+09:00",
   "sent_at": "2026-12-12T17:54:08.273913+09:00",
   "source": "eightfold:qualcomm",
   "title": "(Welcome New Grade) Embedded S/W Power Applications Engineering"
@@ -64,7 +64,7 @@
  },
  "f837309254677284": {
   "company": "인피니언코리아",
-  "last_seen": "2026-12-18T07:37:00.029680+09:00",
+  "last_seen": "2026-12-18T10:51:46.411226+09:00",
   "sent_at": "2026-12-12T17:54:08.273913+09:00",
   "source": "eightfold:infineon",
   "title": "Internship - Embedded Systems Engineering"
