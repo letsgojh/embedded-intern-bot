@@ -6,73 +6,73 @@
  },
  "aumovio": {
   "consecutive_failures": 0,
-  "last_ok": "2026-12-24T09:33:16.471873+09:00"
+  "last_ok": "2026-12-24T15:53:15.825912+09:00"
  },
  "board:snu-cse-notice": {
   "consecutive_failures": 0,
   "last_fail": "2026-12-21T16:29:30.044267+09:00",
-  "last_ok": "2026-12-24T09:33:16.471873+09:00"
+  "last_ok": "2026-12-24T15:53:15.825912+09:00"
  },
  "board:snu-ece-jobs": {
   "consecutive_failures": 0,
-  "last_ok": "2026-12-24T09:33:16.471873+09:00"
+  "last_ok": "2026-12-24T15:53:15.825912+09:00"
  },
  "eightfold:infineon": {
   "consecutive_failures": 0,
-  "last_ok": "2026-12-24T09:33:16.471873+09:00"
+  "last_ok": "2026-12-24T15:53:15.825912+09:00"
  },
  "eightfold:qualcomm": {
   "consecutive_failures": 0,
-  "last_ok": "2026-12-24T09:33:16.471873+09:00"
+  "last_ok": "2026-12-24T15:53:15.825912+09:00"
  },
  "greetinghr:autoever": {
   "consecutive_failures": 0,
-  "last_ok": "2026-12-24T09:33:16.471873+09:00"
+  "last_ok": "2026-12-24T15:53:15.825912+09:00"
  },
  "greetinghr:suprema": {
   "consecutive_failures": 0,
-  "last_ok": "2026-12-24T09:33:16.471873+09:00"
+  "last_ok": "2026-12-24T15:53:15.825912+09:00"
  },
  "hanwhain:systems": {
   "consecutive_failures": 0,
   "last_fail": "2026-12-23T09:02:13.432408+09:00",
-  "last_ok": "2026-12-24T09:33:16.471873+09:00"
+  "last_ok": "2026-12-24T15:53:15.825912+09:00"
  },
  "lg:magna": {
   "consecutive_failures": 0,
   "last_fail": "2026-12-21T07:08:10.740193+09:00",
-  "last_ok": "2026-12-24T09:33:16.471873+09:00"
+  "last_ok": "2026-12-24T15:53:15.825912+09:00"
  },
  "lotte:canon": {
   "consecutive_failures": 0,
-  "last_ok": "2026-12-24T09:33:16.471873+09:00"
+  "last_ok": "2026-12-24T15:53:15.825912+09:00"
  },
  "oracle:ti": {
   "consecutive_failures": 0,
-  "last_ok": "2026-12-24T09:33:16.471873+09:00"
+  "last_ok": "2026-12-24T15:53:15.825912+09:00"
  },
  "recruiter:hlgroup": {
   "consecutive_failures": 0,
-  "last_ok": "2026-12-24T09:33:16.471873+09:00"
+  "last_ok": "2026-12-24T15:53:15.825912+09:00"
  },
  "recruiter:kefico": {
   "consecutive_failures": 0,
-  "last_ok": "2026-12-24T09:33:16.471873+09:00"
+  "last_ok": "2026-12-24T15:53:15.825912+09:00"
  },
  "recruiter:ligdna": {
   "consecutive_failures": 0,
-  "last_ok": "2026-12-24T09:33:16.471873+09:00"
+  "last_ok": "2026-12-24T15:53:15.825912+09:00"
  },
  "recruiter:mobis": {
   "consecutive_failures": 0,
-  "last_ok": "2026-12-24T09:33:16.471873+09:00"
+  "last_ok": "2026-12-24T15:53:15.825912+09:00"
  },
  "wevity": {
   "consecutive_failures": 0,
-  "last_ok": "2026-12-24T09:33:16.471873+09:00"
+  "last_ok": "2026-12-24T15:53:15.825912+09:00"
  },
  "workday:nxp": {
   "consecutive_failures": 0,
-  "last_ok": "2026-12-24T09:33:16.471873+09:00"
+  "last_ok": "2026-12-24T15:53:15.825912+09:00"
  }
 }
